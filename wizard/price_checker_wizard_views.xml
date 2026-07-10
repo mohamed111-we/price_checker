@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_price_checker_wizard_form" model="ir.ui.view">
+        <field name="name">price.checker.wizard.form</field>
+        <field name="model">price.checker.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Price Checker">
+                <sheet class="o_price_checker_print">
+                    <group>
+                        <field name="barcode" default_focus="1"/>
+                    </group>
+
+                    <group invisible="not is_invisible">
+                        <field name="product_tmpl_id"/>
+                        <field name="list_price"/>
+                        <field name="label_type" widget="selection"/>
+                        <field name="discount_percentage"/>
+                        <field name="new_price"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print_label" string="Print Label (Thermal)" type="object" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_price_checker_wizard" model="ir.actions.act_window">
+        <field name="name">Price Checker</field>
+        <field name="res_model">price.checker.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_price_checker_main"
+              name="Price Checker"
+              action="action_price_checker_wizard"
+              web_icon="price_checker,static/description/icon.png"
+              sequence="10"/>
+</odoo>

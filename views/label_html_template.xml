@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="label_html_template" name="Thermal Label HTML">
+        <html>
+        <head>
+            <meta charset="utf-8"/>
+            <title>Print Label</title>
+            <style>
+                @page {
+                    size: 50mm 30mm;
+                    margin: 0;
+                }
+                html, body {
+                    margin: 0;
+                    padding: 0;
+                    width: 50mm;
+                    height: 30mm;
+                }
+                .label {
+                    width: 50mm;
+                    height: 30mm;
+                    border: 1.5px solid black;
+                    box-sizing: border-box;
+                    text-align: center;
+                    direction: rtl;
+                    font-family: 'DejaVu Sans', Arial, sans-serif;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 1mm 0;
+                    overflow: hidden;
+                }
+                .title {
+                    font-weight: 900;
+                    line-height: 1.1;
+                }
+                .now {
+                    font-weight: bold;
+                    line-height: 1.2;
+                    margin-top: 0.5mm;
+                    direction: ltr;
+                }
+                .old-price {
+                    font-size: 11px;
+                    text-decoration: line-through;
+                    color: #555;
+                    margin-top: 0.5mm;
+                }
+                .new-price {
+                    font-weight: 900;
+                    line-height: 1;
+                    margin-top: 0.5mm;
+                }
+                @media print {
+                    .no-print { display: none; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="label">
+                <t t-if="doc.label_type == 'special_offer'">
+                    <div class="title" style="font-size: 20px;">عرض خاص</div>
+                    <div class="now" style="font-size: 13px;">الآن NOW</div>
+                    <div class="new-price" style="font-size: 30px;">
+                        <span t-esc="'%.2f' % doc.new_price"/>
+                    </div>
+                </t>
+                <t t-if="doc.label_type == 'discount'">
+                    <div class="title" style="font-size: 18px;">
+                        خصم <span t-esc="'%.0f' % doc.discount_percentage"/>%
+                    </div>
+                    <div class="now" style="font-size: 13px;">الآن NOW</div>
+                    <div class="new-price" style="font-size: 26px;">
+                        <span t-esc="'%.2f' % doc.new_price"/>
+                    </div>
+                </t>
+            </div>
+
+            <script>
+                window.onload = function () {
+                    window.print();
+                };
+            </script>
+        </body>
+        </html>
+    </template>
+</odoo>
